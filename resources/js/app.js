@@ -77,12 +77,6 @@ if (topbarToggle && topbarNav) {
 const sellerLanding = document.querySelector('.seller-landing');
 
 if (sellerLanding) {
-	const primary = sellerLanding.dataset.sellerPrimary || '#1d5b4d';
-	const secondary = sellerLanding.dataset.sellerSecondary || '#d9a56c';
-
-	sellerLanding.style.setProperty('--seller-primary', primary);
-	sellerLanding.style.setProperty('--seller-secondary', secondary);
-
 	const coverImage = sellerLanding.querySelector('[data-cover-image]');
 	if (coverImage) {
 		coverImage.style.backgroundImage = `url("${coverImage.dataset.coverImage}")`;
@@ -102,9 +96,58 @@ if (landingEditor) {
 		update();
 	};
 
+	const agencyInput = landingEditor.querySelector('[data-preview="agency"]');
+	const titleInput = landingEditor.querySelector('[data-preview="title"]');
+	const subtitleInput = landingEditor.querySelector('[data-preview="subtitle"]');
+	const descriptionInput = landingEditor.querySelector('[data-preview="description"]');
+
 	bindText('#preview-agency', 'agency', 'Tu agencia');
-	bindText('#preview-title', 'title', 'Tu próximo vehículo empieza acá');
-	bindText('#preview-subtitle', 'subtitle', 'Vehículos seleccionados para acompañar tu próximo destino.');
+
+	const updateTitle = () => {
+		const title = preview.querySelector('#preview-title');
+		if (title) title.textContent = titleInput?.value.trim() || agencyInput?.value.trim() || 'Tu agencia';
+	};
+	titleInput?.addEventListener('input', updateTitle);
+	agencyInput?.addEventListener('input', updateTitle);
+	updateTitle();
+
+	const updateSubtitle = () => {
+		const subtitle = preview.querySelector('#preview-subtitle');
+		if (subtitle) {
+			subtitle.textContent = subtitleInput?.value.trim()
+				|| descriptionInput?.value.trim()
+				|| 'Vehículos seleccionados para acompañar tu próximo destino.';
+		}
+	};
+	subtitleInput?.addEventListener('input', updateSubtitle);
+	descriptionInput?.addEventListener('input', updateSubtitle);
+	updateSubtitle();
+
+	bindText('#preview-intro', 'agency', 'Tu agencia');
+	bindText('#preview-footer-agency', 'agency', 'Tu agencia');
+	bindText('#preview-description', 'description', 'Atención personalizada y vehículos seleccionados.');
+	bindText('#preview-address', 'address', 'Ubicación a confirmar');
+	bindText('#preview-whatsapp', 'whatsapp', 'WhatsApp disponible por consulta');
+	bindText('#preview-phone', 'phone', 'Teléfono disponible por consulta');
+
+	const facebookInput = landingEditor.querySelector('[data-preview="facebook"]');
+	const facebookTarget = preview.querySelector('#preview-facebook');
+	const updateFacebook = () => {
+		if (!facebookTarget) return;
+		const value = facebookInput?.value.trim();
+		facebookTarget.textContent = value ? `Facebook: ${value}` : 'Facebook';
+	};
+	facebookInput?.addEventListener('input', updateFacebook);
+	updateFacebook();
+	const instagramInput = landingEditor.querySelector('[data-preview="instagram"]');
+	const instagramTarget = preview.querySelector('#preview-contact-details');
+	const updateInstagram = () => {
+		if (!instagramTarget) return;
+		const value = instagramInput?.value.trim();
+		instagramTarget.textContent = value ? `@${value.replace(/^@/, '')}` : 'Redes sociales';
+	};
+	instagramInput?.addEventListener('input', updateInstagram);
+	updateInstagram();
 
 	const primary = landingEditor.querySelector('[data-preview="primary"]');
 	const secondary = landingEditor.querySelector('[data-preview="secondary"]');
@@ -175,13 +218,44 @@ if (landingEditor) {
 		const initialCoverUrl = cover.dataset.coverImage;
 		if (initialCoverUrl) {
 			cover.style.backgroundImage = `url("${initialCoverUrl}")`;
+			cover.classList.remove('preview-cover-pattern');
 		}
 	}
 	coverInput?.addEventListener('change', () => {
 		const file = coverInput.files?.[0];
 		if (!file) return;
 		const reader = new FileReader();
-		reader.addEventListener('load', () => { if (cover) cover.style.backgroundImage = `url("${reader.result}")`; });
+		reader.addEventListener('load', () => {
+			if (cover) {
+				cover.style.backgroundImage = `url("${reader.result}")`;
+				cover.classList.remove('preview-cover-pattern');
+			}
+		});
+		reader.readAsDataURL(file);
+	});
+
+	const logoInput = landingEditor.querySelector('[data-preview="logo"]');
+	const logo = preview.querySelector('#preview-logo');
+	logoInput?.addEventListener('change', () => {
+		const file = logoInput.files?.[0];
+		if (!file) return;
+		const reader = new FileReader();
+		reader.addEventListener('load', () => {
+			if (!logo) {
+				const nav = preview.querySelector('.preview-nav');
+				const name = nav?.querySelector('#preview-agency');
+				if (nav && name) {
+					const image = document.createElement('img');
+					image.id = 'preview-logo';
+					image.alt = '';
+					image.dataset.previewLogo = '';
+					image.src = reader.result;
+					nav.insertBefore(image, name);
+				}
+			} else {
+				logo.src = reader.result;
+			}
+		});
 		reader.readAsDataURL(file);
 	});
 }

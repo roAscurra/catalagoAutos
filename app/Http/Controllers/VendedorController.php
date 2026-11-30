@@ -89,7 +89,9 @@ class VendedorController extends Controller
 
     public function editLanding(Request $request)
     {
-        $perfil = $request->user()->perfil()->firstOrFail();
+        $perfil = $request->user()->perfil()
+            ->with(['vehiculos.marca', 'vehiculos.modelo', 'vehiculos.imagenes', 'vehiculos.ventaImagenes'])
+            ->firstOrFail();
         abort_unless($perfil->esAgencia(), 403);
         return view('panel.perfil.form', compact('perfil'));
     }

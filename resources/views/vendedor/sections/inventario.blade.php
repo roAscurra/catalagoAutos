@@ -54,7 +54,7 @@
         <div class="section-heading sold-section-heading">
             <div>
                 <span class="eyebrow">Ventas recientes</span>
-                <h2>Clientes que cerraron con nosotros</h2>
+                <h2>Clientes que confiaron en nosotros</h2>
             </div>
             <span class="result-count">{{ $vehiculosVendidos->count() }} operaciones cerradas</span>
         </div>
@@ -86,7 +86,6 @@
                             <span>{{ $vehiculo->fecha_venta ? $vehiculo->fecha_venta->format('d/m/Y') : 'Venta reciente' }}</span>
                         </div>
                         <h3>{{ $vehiculo->marca?->nombre }} {{ $vehiculo->modelo?->nombre }}</h3>
-                        <p>Operación finalizada con clientes que valoraron la atención y la calidad de la agencia.</p>
                     </div>
                 </article>
             @endforeach

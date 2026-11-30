@@ -7,6 +7,42 @@
     background:
         radial-gradient(circle at 14% 20%, rgba(217, 165, 108, 0.26), transparent 16%),
         linear-gradient(135deg, #f8f5ee 0%, #f1eadf 100%);
+    clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.landing-preview.hero-showcase .preview-hero {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--preview-primary) 94%, black) 0%, var(--preview-primary) 100%);
+}
+
+.landing-preview.hero-showcase .preview-cover,
+.landing-preview.hero-gallery .preview-cover {
+    min-height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+.landing-preview.hero-showcase .preview-cover {
+    clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.landing-preview .preview-cover-pattern {
+    background:
+        radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--preview-secondary) 80%, white) 0, transparent 20%),
+        linear-gradient(135deg, rgba(255,255,255,0.12), transparent),
+        linear-gradient(146deg, rgba(17,24,39,0.18), rgba(17,24,39,0.06));
+}
+
+.landing-preview.template-alto-contraste .preview-cover-pattern {
+    background:
+        linear-gradient(135deg, rgba(255,255,255,0.08), transparent),
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.05) 10px, transparent 10px, transparent 22px);
+}
+
+.landing-preview.template-calma .preview-cover-pattern {
+    background:
+        radial-gradient(circle at 20% 18%, color-mix(in srgb, var(--preview-secondary) 70%, white) 0, transparent 20%),
+        linear-gradient(135deg, rgba(255,255,255,0.2), transparent),
+        linear-gradient(146deg, rgba(24,49,39,0.12), rgba(24,49,39,0.04));
 }
 
 .hero-copy {
@@ -975,7 +1011,7 @@ footer small {
 
 .landing-preview.hero-gallery .preview-hero {
     display: grid;
-    grid-template-columns: 0.75fr 1.25fr;
+    grid-template-columns: 0.78fr 1.22fr;
     min-height: 300px;
 }
 
@@ -983,12 +1019,14 @@ footer small {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-right: 1rem;
+    padding: 2rem 1.35rem;
+    background: color-mix(in srgb, rgba(255,255,255,0.06) 70%, transparent);
 }
 
 .landing-preview.hero-gallery .preview-cover {
     border-left: 1px solid rgba(255,255,255,0.18);
     clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
 }
 
 .template-editorial .seller-nav {
@@ -1605,7 +1643,7 @@ footer small {
 
 .landing-preview.hero-gallery .preview-hero {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: 0.78fr 1.22fr;
     background:
         linear-gradient(135deg, rgba(255,255,255,0.12), transparent),
         linear-gradient(135deg, var(--preview-primary), color-mix(in srgb, var(--preview-primary) 78%, #0f172a));
@@ -1872,6 +1910,17 @@ footer small {
     font-size: 0.62rem;
 }
 
+.preview-nav #preview-logo {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.preview-nav .preview-agency-with-logo {
+    margin-right: auto;
+    margin-left: 7px;
+}
+
 .preview-hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1945,6 +1994,25 @@ footer small {
     display: block;
     height: 92px;
     background: linear-gradient(145deg, #dfe7df 0 52%, #fff 52%);
+}
+
+.preview-cards .preview-vehicle {
+    min-width: 0;
+}
+
+.preview-cards .preview-vehicle-image {
+    height: 92px;
+    background-size: cover;
+    background-position: center;
+}
+
+.preview-cards .preview-vehicle b {
+    display: block;
+    overflow: hidden;
+    margin-top: 0.35rem;
+    font-size: 0.52rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .preview-intro,

@@ -336,6 +336,7 @@
 
                     <input
                         name="telefono"
+                        data-preview="phone"
                         value="{{ old('telefono', $perfil->telefono) }}"
                     >
                 </label>
@@ -345,6 +346,7 @@
 
                     <input
                         name="whatsapp"
+                        data-preview="whatsapp"
                         value="{{ old('whatsapp', $perfil->whatsapp) }}"
                     >
                 </label>
@@ -354,6 +356,7 @@
 
                     <input
                         name="instagram"
+                        data-preview="instagram"
                         value="{{ old('instagram', $perfil->instagram) }}"
                     >
                 </label>
@@ -363,6 +366,7 @@
 
                     <input
                         name="facebook"
+                        data-preview="facebook"
                         value="{{ old('facebook', $perfil->facebook) }}"
                     >
                 </label>
@@ -372,6 +376,7 @@
 
                     <input
                         name="direccion"
+                        data-preview="address"
                         value="{{ old('direccion', $perfil->direccion) }}"
                     >
                 </label>
@@ -381,6 +386,7 @@
 
                     <textarea
                         name="descripcion"
+                        data-preview="description"
                         rows="5"
                     >{{ old('descripcion', $perfil->descripcion) }}</textarea>
                 </label>
@@ -479,8 +485,16 @@
 
             {{-- NAV --}}
             <div class="preview-nav">
+                @if($perfil->logo)
+                    <img
+                        id="preview-logo"
+                        src="{{ asset('storage/' . $perfil->logo) }}"
+                        alt=""
+                        data-preview-logo
+                    >
+                @endif
 
-                <strong id="preview-agency">
+                <strong id="preview-agency" class="{{ $perfil->logo ? 'preview-agency-with-logo' : '' }}">
                     {{ $perfil->nombre_negocio }}
                 </strong>
 
@@ -498,17 +512,12 @@
             >
 
                 <div class="preview-copy">
-
-                    <small>
-                        VENDEDOR VERIFICADO
-                    </small>
-
                     <h3 id="preview-title">
                         {{ $perfil->titulo_portada ?: $perfil->nombre_negocio }}
                     </h3>
 
                     <p id="preview-subtitle">
-                        {{ $perfil->subtitulo_portada ?: 'Vehículos seleccionados para acompañar tu próximo destino.' }}
+                        {{ $perfil->subtitulo_portada ?: ($perfil->descripcion ?: 'Vehículos seleccionados para acompañar tu próximo destino.') }}
                     </p>
 
                     <button type="button">
@@ -520,7 +529,7 @@
 
 
                 <div
-                    class="preview-cover"
+                    class="preview-cover {{ $perfil->imagen_portada ? '' : 'preview-cover-pattern' }}"
                     @if ($perfil->imagen_portada)
                         data-cover-image="{{ asset('storage/' . $perfil->imagen_portada) }}"
                     @endif
@@ -543,9 +552,10 @@
                     {{ $perfil->nombre_negocio }}
                 </h4>
 
-                <p>
-                    Atención personalizada y vehículos seleccionados.
+                <p id="preview-description">
+                    {{ $perfil->descripcion ?: 'Atención personalizada y vehículos seleccionados.' }}
                 </p>
+                <small id="preview-address">{{ $perfil->direccion ?: 'Ubicación a confirmar' }}</small>
 
             </div>
 
@@ -564,10 +574,33 @@
                     Vehículos disponibles
                 </h4>
 
+                @php
+                    $previewVehiculos = $perfil->vehiculos
+                        ->filter(fn ($vehiculo) => $vehiculo->publicado && ! $vehiculo->vendido)
+                        ->take(3)
+                        ->values();
+                @endphp
                 <div class="preview-cards">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+                    @forelse($previewVehiculos as $vehiculo)
+                        @php
+                            $previewImage = $vehiculo->imagenes->first()?->ruta ?: $vehiculo->imagen;
+                        @endphp
+                        <div class="preview-vehicle">
+                            @if($previewImage)
+                                <span
+                                    class="preview-vehicle-image"
+                                    style="background-image: url('{{ asset('storage/' . $previewImage) }}')"
+                                ></span>
+                            @else
+                                <span class="preview-vehicle-image"></span>
+                            @endif
+                            <b>{{ $vehiculo->marca?->nombre }} {{ $vehiculo->modelo?->nombre }}</b>
+                        </div>
+                    @empty
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    @endforelse
                 </div>
 
             </div>
@@ -578,7 +611,12 @@
                 class="preview-contact"
                 data-preview-block="contacto"
             >
-                Contacto · WhatsApp · Redes sociales
+                <span id="preview-whatsapp">{{ $perfil->whatsapp ?: 'WhatsApp disponible por consulta' }}</span>
+                <small id="preview-contact-details">
+                    {{ $perfil->instagram ? '@' . $perfil->instagram : 'Redes sociales' }}
+                </small>
+                <small id="preview-phone">{{ $perfil->telefono ?: 'Teléfono disponible por consulta' }}</small>
+                <small id="preview-facebook">{{ $perfil->facebook ? 'Facebook: ' . $perfil->facebook : 'Facebook' }}</small>
             </div>
 
 
@@ -587,7 +625,7 @@
                 class="preview-footer"
                 data-preview-block="footer"
             >
-                RODANTE / {{ $perfil->nombre_negocio }}
+                RODANTE / <span id="preview-footer-agency">{{ $perfil->nombre_negocio }}</span>
             </div>
 
         </div>
